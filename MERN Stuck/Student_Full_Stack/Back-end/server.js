@@ -1,5 +1,6 @@
 import express from "express";
 import pool from "./config/db.js";
+import studentRoutes from "./Routes/studentRoutes.js";
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.get("/api/project_students", async (req,res)=>{
 });
 
 const PORT = process.env.PORT || 3000;
+app.use("/api/project_students", studentRoutes);
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
