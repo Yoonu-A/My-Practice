@@ -5,6 +5,7 @@ import studentRoutes from "./Routes/studentRoutes.js";
 const app = express();
 
 app.use(express.json());
+app.use("/api/project_students", studentRoutes);
 
 app.get("/",(req,res)=>{
     res.send("Student management system")
@@ -39,3 +40,5 @@ app.use("/api/project_students", studentRoutes);
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+
+export default router;
