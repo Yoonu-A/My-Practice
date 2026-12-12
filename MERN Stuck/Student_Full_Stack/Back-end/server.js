@@ -3,42 +3,59 @@ import pool from "./config/db.js";
 import studentRoutes from "./Routes/studentRoutes.js";
 
 const app = express();
-
 app.use(express.json());
+
 app.use("/api/project_students", studentRoutes);
 
 app.get("/",(req,res)=>{
-    res.send("Student management system")
+    res.send("students Mnagement API");
 });
 
-app.get("/api/project_courses", async (req,res)=>{
-    try{
-        const result  = await pool.query("SELECT * FROM project_courses");
-        res.status(200).json(result.rows);
-    } 
+app.post("/api/project_students", (req, res) => {
+    res.send("Student Added");
+});
+
+//students table
+app.post("/api/project_students",async(req,res)=>{
     
-    catch (error) {
+    try{
+        const result= await pool.query
+        ("SELECT * FROM project_students");
+
+        res.status(200).json(result.rows);
+    }
+
+
+    catch (error){
         console.log(error.message);
-        res.status(500).json({ error: "Internal server error" });
+
+        res.status(500).json({message:"Database error"});
     }
 });
 
-app.get("/api/project_students", async (req,res)=>{
-    try{
-        const result  = await pool.query("SELECT * FROM project_students");
-        res.status(200).json(result.rows);
-    } 
+// courses table
+app.get("/api/courses",async(req,res)=>{
     
-    catch (error) {
+    try{
+        const result= await pool.query
+        ("SELECT * FROM project_courses");
+
+        res.status(200).json(result.rows);
+    }
+
+
+    catch (error){
         console.log(error.message);
-        res.status(500).json({ error: "Internal server error" });
+
+        res.status(500).json({message:"Database error"});
     }
 });
 
-const PORT = process.env.PORT || 3000;
-app.use("/api/project_students", studentRoutes);
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+
+
+const PORT=process.env.PORT || 3000;
+app.listen(PORT,()=>{
+    console.log(`server running on port ${PORT}`);
+
 });
 
-export default router;
