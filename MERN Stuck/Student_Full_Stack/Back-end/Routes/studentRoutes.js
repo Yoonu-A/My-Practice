@@ -5,11 +5,13 @@ const router=express.Router();
 
 // GET All students
 router.get("/",async(req,res)=>{
-    const result= await pool.query
-    ("SELECT * FROM project_students ORDER BY student_id");
-
+    const {search=""}=req.query;
+    const result= await pool.query(
+        `SELECT * FROM project_students
+        WHERE student_name ILIKE $1
+        ORDER BY student_id`,
+        [`%${search}%`])
     res.status(200).json(result.rows);
-
 });
 
 //Post a student
