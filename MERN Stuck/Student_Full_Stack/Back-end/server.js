@@ -2,12 +2,15 @@ import express from "express";
 import pool from "./config/db.js";
 import studentRoutes from "./Routes/studentRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
+import errorHandler from "./middleware/errorhandler.js";
 
 const app = express();
 app.use(express.json());
+app.use(errorHandler);
 
 app.use("/api/project_students", studentRoutes);
-app.use("/api/courses", courseRoutes);
+app.use("/api/courses", courseRoutes)
+
 
 app.get("/",(req,res)=>{
     res.send("students Mnagement API");
@@ -53,7 +56,9 @@ app.get("/api/courses",async(req,res)=>{
     }
 });
 
-
+app.use((req, res, next) => {
+    res.status(404).json({ message: 'Route not found' });
+  });
 
 const PORT=process.env.PORT || 3000;
 app.listen(PORT,()=>{
