@@ -264,7 +264,7 @@ function App() {
   );
 }*/
 
-import { useState } from "react";
+/*import { useState } from "react";
 
 function App() {
   const [isLoggedIn,setIsLoggedIn]=useState(false)
@@ -278,7 +278,29 @@ function App() {
       (<h1>Please Login</h1>)
     }
 
-    <button onClick={()=>setIsLoggedIn (v=>!v)}></button>
+    <button onClick={() => setIsLoggedIn((v) => !v)}>
+      {isLoggedIn ? "Logout" : "Login"}
+    </button>
     </>
-  )
+  );
+}*/
+
+//list Rendering
+
+function App(){
+  const Students=[
+    {id:1,name:"raja"},
+    {id:2,name:"raj"},
+    {id:3,name:"rajan"}
+  ];
+
+  return (
+    <ul>
+      {Students.map((student) => (
+        <li key={student.id}>{student.name}</li>
+      ))}
+    </ul>
+  );
+}
+export default App;
 
