@@ -217,7 +217,7 @@ export default App;
 */
 
 //Event Handling in React
-import { useState } from "react";
+/*import { useState } from "react";
 
 function App() {
   function handleClick() {
@@ -262,6 +262,23 @@ function App() {
       </button>
     </>
   );
-}
+}*/
 
-export default App;
+import { useState } from "react";
+
+function App() {
+  const [isLoggedIn,setIsLoggedIn]=useState(false)
+
+  return(
+    <>
+    {
+      isLoggedIn? (
+        <h1>Well Come To Dashboard</h1>
+      ):
+      (<h1>Please Login</h1>)
+    }
+
+    <button onClick={()=>setIsLoggedIn (v=>!v)}></button>
+    </>
+  )
+
