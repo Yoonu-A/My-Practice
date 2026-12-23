@@ -305,7 +305,7 @@ function App() {
 
 //Controlled Component
 
-import { useState } from "react";
+/*import { useState } from "react";
 
 function App() {
   const [name, setName] = useState("");
@@ -441,6 +441,48 @@ function App() {
 
         {result && <div id="result">{result}</div>}
       </div>
+    </>
+  );
+}*/
+
+//React Router
+
+import {Routes,Route,Link} from "react-router";
+
+function Home (){
+  return
+  <h1>This Is Home Page</h1>;
+}
+
+function Student (){
+  return
+  <h1>This Is Student Page</h1>;
+}
+function About (){
+  return
+  <h1>This Is About Page</h1>;
+}
+
+function App(){
+  return(
+    <>
+    <nav>
+      <Link to ="/">Home</Link>
+      {"|"}
+
+      <Link to ="/">Students</Link>
+      {"|"}
+
+      <Link to ="/">About</Link>
+      {"|"}
+    </nav>
+<Routes>
+  <Route path="/" element={<Home/>}/>
+  <Route path="/Students" element={<Student/>}/>
+  <Route path="/About" element={<About/>}/>
+</Routes>
+
+
     </>
   );
 }
