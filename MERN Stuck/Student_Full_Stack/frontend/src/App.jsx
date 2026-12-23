@@ -287,7 +287,7 @@ function App() {
 
 //list Rendering
 
-function App(){
+/*function App(){
   const Students=[
     {id:1,name:"raja"},
     {id:2,name:"raj"},
@@ -301,6 +301,149 @@ function App(){
       ))}
     </ul>
   );
+}*/
+
+//Controlled Component
+
+import { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+  const [result, setResult] = useState("");
+
+  function handlesubmit(event) {
+    event.preventDefault();
+
+    if (name.trim() === "") {
+      setResult("Please enter your name!");
+      return;
+    }
+    alert 
+
+    setResult(`Welcome, ${name.trim()}! 🎉`);
+  }
+
+  return (
+    <>
+      <style>{`
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: linear-gradient(135deg, #080d1c, #172554, #312e81);
+          color: white;
+        }
+
+        .container {
+          width: 400px;
+          padding: 40px 30px;
+          background: rgba(255,255,255,0.08);
+          border: 1px solid rgba(255,255,255,0.2);
+          border-radius: 20px;
+          box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+          backdrop-filter: blur(15px);
+          text-align: center;
+        }
+
+        .icon {
+          font-size: 45px;
+          margin-bottom: 15px;
+        }
+
+        h2 {
+          font-size: 27px;
+          margin-bottom: 10px;
+        }
+
+        p {
+          color: #b8c4df;
+          font-size: 14px;
+          margin-bottom: 30px;
+        }
+
+        label {
+          display: block;
+          text-align: left;
+          margin-bottom: 10px;
+          font-size: 14px;
+        }
+
+        input {
+          width: 100%;
+          padding: 14px;
+          border: 1px solid #64748b;
+          border-radius: 10px;
+          outline: none;
+          background: rgba(255,255,255,0.1);
+          color: white;
+          font-size: 15px;
+          margin-bottom: 20px;
+        }
+
+        input::placeholder {
+          color: #a5b4cc;
+        }
+
+        input:focus {
+          border-color: #818cf8;
+          box-shadow: 0 0 10px rgba(129,140,248,0.3);
+        }
+
+        button {
+          width: 100%;
+          padding: 14px;
+          border: none;
+          border-radius: 10px;
+          background: linear-gradient(90deg, #6366f1, #8b5cf6);
+          color: white;
+          font-size: 16px;
+          font-weight: bold;
+          cursor: pointer;
+          transition: 0.3s;
+        }
+
+        button:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(99,102,241,0.4);
+        }
+
+        #result {
+          margin-top: 20px;
+          color: #a5f3fc;
+          font-size: 16px;
+        }
+      `}</style>
+
+      <div className="container">
+        <div className="icon">🎓</div>
+        <h2>Student Portal</h2>
+        <p>Welcome! Please enter your name below.</p>
+
+        <form onSubmit={handlesubmit}>
+          <label htmlFor="studentName">Student Name</label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your full name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
+          <button type="submit">Submit →</button>
+        </form>
+
+        {result && <div id="result">{result}</div>}
+      </div>
+    </>
+  );
 }
+
 export default App;
 
