@@ -447,7 +447,7 @@ function App() {
 
 //React Router
 
-import {Routes,Route,Link} from "react-router";
+/*import {Routes,Route,Link} from "react-router";
 
 function Home (){
   return
@@ -470,7 +470,7 @@ function App(){
       <Link to ="/">Home</Link>
       {"|"}
 
-      <Link to ="/">Students</Link>
+      <Link to ="/">Student</Link>
       {"|"}
 
       <Link to ="/">About</Link>
@@ -485,7 +485,14 @@ function App(){
 
     </>
   );
+}*/
+
+import Students from "./Pages/Student.jsx";
+
+function App() {
+  return <Students />;
 }
 
 export default App;
+
 
