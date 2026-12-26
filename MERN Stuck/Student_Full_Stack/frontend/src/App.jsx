@@ -447,52 +447,47 @@ function App() {
 
 //React Router
 
-/*import {Routes,Route,Link} from "react-router";
+/*import { Routes, Route, Link } from "react-router";
+import Students from "./Pages/Student.jsx";
+const API_URL = import.meta.env.VITE_API_URL;
 
-function Home (){
-  return
-  <h1>This Is Home Page</h1>;
+function Home() {
+  return <h1>This Is Home Page</h1>;
 }
 
-function Student (){
-  return
-  <h1>This Is Student Page</h1>;
-}
-function About (){
-  return
-  <h1>This Is About Page</h1>;
+function About() {
+  return <h1>This Is About Page</h1>;
 }
 
-function App(){
-  return(
+function App() {
+  return (
     <>
-    <nav>
-      <Link to ="/">Home</Link>
-      {"|"}
-
-      <Link to ="/">Student</Link>
-      {"|"}
-
-      <Link to ="/">About</Link>
-      {"|"}
-    </nav>
-<Routes>
-  <Route path="/" element={<Home/>}/>
-  <Route path="/Students" element={<Student/>}/>
-  <Route path="/About" element={<About/>}/>
-</Routes>
-
-
+      <nav>
+        <Link to="/">Home</Link>
+        {" | "}
+        <Link to="/Students">Student</Link>
+        {" | "}
+        <Link to="/about">About</Link>
+      </nav>
+      <p>Backend API: {API_URL}</p>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/Students" element={<Students />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
     </>
   );
 }*/
 
 import Students from "./Pages/Student.jsx";
 
+
 function App() {
   return <Students />;
 }
 
 export default App;
+
+
 
 
