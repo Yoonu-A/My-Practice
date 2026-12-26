@@ -1,4 +1,5 @@
 import { useState } from "react";
+import apiRequest from "../../services/api";
 
 function Students() {
   const [students, setStudents] = useState([
@@ -9,6 +10,16 @@ function Students() {
 
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
+
+  async function getStudents() {
+    try {
+      const response= await apiRequest("/students");
+      setStudents(response.data || response);
+
+    } catch (error) {
+      console.error("Failed to fetch students:", error);
+    }
+  }
 
   function addStudent(event) {
     event.preventDefault();
@@ -33,6 +44,7 @@ function Students() {
   return (
     <div>
       <h1>Student Management System</h1>
+      <button onClick={getStudents}>Get Students</button>
 
       <form onSubmit={addStudent}>
         <input
